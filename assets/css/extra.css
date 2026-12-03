@@ -1,0 +1,55 @@
+/* ============================================================
+   SnorrFox – Ergänzungen (Dez. 2026)
+   Angebotsart-Umschalter, Begehungsscheine, Kennzahlen, News national/international
+   ============================================================ */
+
+/* Menü hat jetzt sechs Punkte – auf mittleren Breiten etwas enger */
+@media (min-width: 701px) and (max-width: 1120px) {
+  .main-nav { gap: 16px; }
+  .main-nav a { font-size: 14px; }
+}
+
+/* ---------- Angebotsart: Jagdreisen | Begehungsscheine ---------- */
+.offer-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.offer-tab { display: flex; flex-direction: column; gap: 2px; min-width: 230px; padding: 12px 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; transition: border-color .2s, transform .25s var(--ease), box-shadow .25s; }
+.offer-tab strong { font-size: 16px; }
+.offer-tab span { font-size: 13px; color: var(--muted); }
+.offer-tab:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-2px); }
+.offer-tab[aria-current="true"] { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(184,67,15,.18); }
+.hero .offer-tab { background: rgba(10,18,13,.45); border-color: rgba(255,255,255,.28); color: #fff; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.hero .offer-tab span { color: rgba(255,255,255,.78); }
+.hero .offer-tab[aria-current="true"] { background: rgba(10,18,13,.7); border-color: var(--warm, #E4A532); box-shadow: 0 0 0 3px rgba(228,165,50,.25); }
+@media (max-width: 560px) { .offer-tab { min-width: 0; flex: 1 1 100%; } }
+
+/* ---------- Kennzahlen ---------- */
+.trust-section[hidden] { display: none; }
+.trust-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.trust-sample { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 11px; border-radius: 999px; background: rgba(228,165,50,.18); border: 1px solid rgba(228,165,50,.45); color: var(--ink-2); }
+.stat .stat-src { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
+.trust-note { margin: 12px 0 0; font-size: 12.5px; color: var(--muted); }
+
+/* ---------- News: national / international ---------- */
+.news-left { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.news-scope { display: inline-flex; flex-wrap: wrap; gap: 6px; padding-right: 12px; border-right: 1px solid var(--line); }
+.news-scope-tag { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-2); vertical-align: middle; }
+.news-scope-tag.national { border-color: rgba(30,74,46,.45); }
+.news-scope-tag.international { border-color: rgba(184,67,15,.45); }
+@media (max-width: 700px) { .news-scope { border-right: 0; padding-right: 0; } }
+
+/* ---------- Begehungsscheine ---------- */
+.permit-hero .hero-bg { object-position: 50% 45%; }
+.permit-page .hero.has-photo { min-height: min(72vh, 640px); }
+.pm-search { margin-top: 0; margin-bottom: 22px; }
+.pm-search .search-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 700px) { .pm-search .search-grid { grid-template-columns: 1fr; } }
+.pm-kind { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--green-soft); color: var(--accent); }
+.pm-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 18px 0 4px; }
+.pm-fact { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--field-bg); }
+.pm-fact span { font-size: 12px; color: var(--muted); }
+.pm-fact strong { font-size: 15px; }
+.pm-block { margin-top: 18px; }
+.pm-block h3 { margin: 0 0 6px; font-family: var(--font); font-size: 16px; }
+.pm-block ul { margin: 0; padding-left: 18px; color: var(--ink-2); line-height: 1.6; }
+.pm-block p { margin: 0; color: var(--ink-2); line-height: 1.6; }
+.pm-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 22px; font-weight: 600; font-size: 14px; }
+.home-permits .muted { margin: -6px 0 18px; color: var(--muted); }
