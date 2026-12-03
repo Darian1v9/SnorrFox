@@ -8,6 +8,10 @@
   .main-nav { gap: 16px; }
   .main-nav a { font-size: 14px; }
 }
+/* „Anmelden“ hat noch keine Funktion – auf mittleren Breiten ausblenden, damit alles in eine Zeile passt */
+@media (min-width: 701px) and (max-width: 980px) {
+  .site-header .btn-ghost { display: none; }
+}
 
 /* ---------- Angebotsart: Jagdreisen | Begehungsscheine ---------- */
 .offer-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
