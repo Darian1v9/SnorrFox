@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SnorrFox – Admin: Buchungen</title>
+<link rel="icon" href="assets/img/favicon.svg?v=20261203a" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#1E3527">
+<script src="assets/js/theme.js?v=20261203a"></script>
+<link rel="stylesheet" href="assets/css/styles.css?v=20261203a">
+<link rel="stylesheet" href="assets/css/logo.css?v=20261203a">
+<link rel="stylesheet" href="assets/css/pages.css?v=20261203a">
+<link rel="stylesheet" href="assets/css/extra.css?v=20261203a">
+<link rel="stylesheet" href="assets/css/admin.css?v=20261203a">
+</head>
+<body class="admin-page">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img class="logo-mark" src="assets/img/logo.svg?v=20261203a" alt="" width="40" height="40">SnorrFox</a>
+    <span class="adm-tag">Admin · Prototyp</span>
+  </div>
+</header>
+
+<main class="wrap admin">
+  <p class="adm-banner"><strong>Prototyp:</strong> Die Buchungen liegen nur in diesem Browser – Demo-Daten plus die Anfragen, die du hier auf der Website selbst abschickst. Die Seite ist nicht geschützt, bitte keine echten Kundendaten eintragen. Für den echten Betrieb braucht es eine Datenbank mit Login, siehe <a href="https://github.com/Darian1v9/SnorrFox/blob/main/docs/MONITORING.md" target="_blank" rel="noopener">docs/MONITORING.md</a>.</p>
+
+  <div class="adm-head">
+    <div>
+      <h1>Buchungen</h1>
+      <p class="adm-muted">Wo steht welcher Jäger im Ablauf – und welche Provision ist fällig?</p>
+    </div>
+    <button type="button" class="btn outline" id="admReset">Demo-Daten zurücksetzen</button>
+  </div>
+
+  <div class="adm-kpis" id="admKpis"></div>
+  <div class="adm-todo-box" id="admTodo"></div>
+
+  <div class="adm-filter">
+    <div class="adm-seg" role="group" aria-label="Angebotsart">
+      <button type="button" data-kind="all" aria-pressed="true">Alle</button>
+      <button type="button" data-kind="trip" aria-pressed="false">Jagdreisen</button>
+      <button type="button" data-kind="permit" aria-pressed="false">Begehungsscheine</button>
+    </div>
+    <input type="search" id="admQ" placeholder="Suchen: Nummer, Angebot, Jäger, Revier …" aria-label="Buchungen durchsuchen">
+    <label class="chk"><input type="checkbox" id="admClosed"> <span>Stornierte zeigen</span></label>
+  </div>
+
+  <div class="adm-board" id="admBoard"></div>
+
+  <section class="adm-todo-box" id="admCalc" aria-labelledby="h-calc"></section>
+</main>
+
+<dialog class="adm-dlg" id="admDlg" aria-label="Buchung"><div class="adm-dlg-in" id="admDlgBody"></div></dialog>
+
+<script src="assets/js/data.js?v=20261203a"></script>
+<script src="assets/js/i18n.js?v=20261203a"></script>
+<script src="assets/js/icons.js?v=20261203a"></script>
+<script src="assets/js/bookings-store.js?v=20261203a"></script>
+<script src="assets/js/commission.js?v=20261203a"></script>
+<script src="assets/js/admin.js?v=20261203a"></script>
+</body>
+</html>
