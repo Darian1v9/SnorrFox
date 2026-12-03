@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SnorrFox – Begehungsscheine &amp; Dauerjagd</title>
+<meta name="description" content="Begehungsscheine in Deutschland und Österreich: regelmäßig jagen, ohne selbst zu pachten. Abschuss, Kosten und Pflichten auf einen Blick.">
+<link rel="icon" href="assets/img/favicon.svg?v=20261203a" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#1E3527">
+<script src="assets/js/theme.js?v=20261203a"></script>
+<link rel="stylesheet" href="assets/css/styles.css?v=20261203a">
+<link rel="stylesheet" href="assets/css/logo.css?v=20261203a">
+<link rel="stylesheet" href="assets/css/pages.css?v=20261203a">
+<link rel="stylesheet" href="assets/css/extra.css?v=20261203a">
+</head>
+<body class="home news-page permit-page">
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="lang-switch" role="group" data-i18n-aria="langLabel" aria-label="Sprache">
+      <button type="button" data-lang="de" aria-pressed="true">DE</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="logo" href="index.html"><img class="logo-mark" src="assets/img/logo.svg?v=20261203a" alt="" width="40" height="40">SnorrFox</a>
+    <nav class="main-nav" data-i18n-aria="navLabel" aria-label="Hauptnavigation">
+      <a href="index.html#suche" data-i18n="navFind">Jagden finden</a>
+      <a href="dauerjagd.html" data-i18n="navPermits">Begehungsscheine</a>
+      <a href="news.html" data-i18n="navNews">News</a>
+      <a href="faq.html" data-i18n="navFaq">FAQ</a>
+      <a href="ablauf.html" data-i18n="navHow">So funktioniert's</a>
+      <a href="reviere.html" data-i18n="navPartners">Für Reviere</a>
+    </nav>
+    <a class="btn-ghost" href="#" data-i18n="login">Anmelden</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero has-photo news-hero permit-hero">
+    <img class="hero-bg" src="assets/img/foto/rehbock-heide-1600.jpg" srcset="assets/img/foto/rehbock-heide-800.jpg 800w, assets/img/foto/rehbock-heide-1600.jpg 1600w" sizes="100vw" alt="" fetchpriority="high">
+    <div class="wrap">
+      <p class="kicker pill hero-rise" data-i18n="pmKicker">Dauerjagd</p>
+      <h1 class="hero-title">
+        <span class="line"><span data-i18n="pmH1a">Dein Revier</span></span>
+        <span class="line"><span class="accent-text" data-i18n="pmH1b">für das ganze Jagdjahr.</span></span>
+      </h1>
+      <p class="lead hero-rise d2" data-i18n="pmLead">Begehungsscheine in Deutschland und Österreich.</p>
+      <div class="offer-tabs hero-rise d3" role="group" data-i18n-aria="tabsLabel" aria-label="Angebotsart">
+        <a class="offer-tab" href="index.html#suche"><strong data-i18n="tabTrips">Jagdreisen</strong><span data-i18n="tabTripsSub">Einzelne Jagden mit Termin und Bausteinen</span></a>
+        <a class="offer-tab" href="#angebote" aria-current="true"><strong data-i18n="tabPermits">Begehungsscheine</strong><span data-i18n="tabPermitsSub">Dauerjagd für ein ganzes Jagdjahr</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="h-what">
+    <div class="section-head reveal">
+      <h2 id="h-what" data-i18n="pmWhatTitle">Was ist ein Begehungsschein?</h2>
+      <p data-i18n="pmWhatSub">Kurz erklärt – bevor du anfragst.</p>
+    </div>
+    <div class="benefits three stagger">
+      <div class="benefit reveal"><span class="benefit-ico" data-icon="rvRevier" data-icon-size="24"></span><h3 data-i18n="pmW1t">Jagen ohne Pacht</h3><p data-i18n="pmW1p"></p></div>
+      <div class="benefit reveal"><span class="benefit-ico" data-icon="rvDoc" data-icon-size="24"></span><h3 data-i18n="pmW2t">Fester Abschuss</h3><p data-i18n="pmW2p"></p></div>
+      <div class="benefit reveal"><span class="benefit-ico" data-icon="rvOrga" data-icon-size="24"></span><h3 data-i18n="pmW3t">Mitarbeit im Revier</h3><p data-i18n="pmW3p"></p></div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="angebote" aria-labelledby="h-pm">
+    <div class="section-head reveal">
+      <h2 id="h-pm" data-i18n="pmListTitle">Freie Begehungsscheine</h2>
+      <p id="pmCount" aria-live="polite"></p>
+    </div>
+    <form class="search pm-search" id="pmFilter" onsubmit="return false" data-i18n-aria="pmListTitle" aria-label="Begehungsscheine filtern">
+      <div class="search-grid">
+        <div class="fld"><label for="pm-land" data-i18n="country">Land</label><select id="pm-land" name="land"></select></div>
+        <div class="fld"><label for="pm-wild" data-i18n="species">Wildart</label><select id="pm-wild" name="wild"></select></div>
+        <div class="fld"><label for="pm-fee" data-i18n="pmMaxFee">Jahresbeitrag bis</label><select id="pm-fee" name="fee"></select></div>
+      </div>
+    </form>
+    <div class="results" id="permitList"></div>
+    <p class="news-disclaimer" data-i18n="pmNote">Beispieldaten im Entwurf.</p>
+  </section>
+</main>
+
+<dialog class="article-dialog" id="permit" aria-labelledby="permitBody">
+  <div id="permitBody"></div>
+</dialog>
+
+<dialog id="enquiry" aria-labelledby="enq-title">
+  <form method="dialog" id="enq-form">
+    <h2 id="enq-title" data-i18n="pmFormTitle">Anfrage Begehungsschein</h2>
+    <p data-i18n="pmFormIntro"></p>
+    <div class="fld"><label for="e-name" data-i18n="fName">Name</label><input id="e-name" name="name" required autocomplete="name"></div>
+    <div class="fld"><label for="e-mail" data-i18n="fEmail">E-Mail</label><input id="e-mail" name="email" type="email" required autocomplete="email"></div>
+    <div class="fld"><label for="e-phone" data-i18n="fPhone">Telefon</label><input id="e-phone" name="phone" type="tel" autocomplete="tel"></div>
+    <div class="fld"><label for="e-since" data-i18n="pmLicense">Jagdschein seit (Jahr)</label><input id="e-since" name="since" type="number" min="1950" max="2100" inputmode="numeric"></div>
+    <div class="fld"><label for="e-msg" data-i18n="fMsg">Nachricht</label><textarea id="e-msg" name="msg"></textarea></div>
+    <p class="small" data-i18n="fHint" style="font-size:12px;color:var(--muted)"></p>
+    <div class="actions">
+      <button type="button" class="btn outline" id="enq-cancel" data-i18n="fCancel">Abbrechen</button>
+      <button type="submit" class="btn" data-i18n="fSend">Anfrage senden</button>
+    </div>
+  </form>
+</dialog>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="logo"><img class="logo-mark" src="assets/img/logo.svg?v=20261203a" alt="" width="28" height="28">SnorrFox</span>
+    <span data-i18n="footer">Entwurf · alle Angebote und Preise sind Beispieldaten</span>
+    <a href="news.html" data-i18n="navNews">News</a>
+    <a href="faq.html" data-i18n="navFaq">FAQ</a>
+    <a href="reviere.html" data-i18n="listArea">Revier eintragen</a>
+  </div>
+</footer>
+
+<script src="assets/js/data.js?v=20261203a"></script>
+<script src="assets/js/i18n.js?v=20261203a"></script>
+<script src="assets/js/i18n-pages.js?v=20261203a"></script>
+<script src="assets/js/i18n-more.js?v=20261203a"></script>
+<script src="assets/js/nav.js?v=20261203a"></script>
+<script src="assets/js/icons.js?v=20261203a"></script>
+<script src="assets/js/motion.js?v=20261203a"></script>
+<script src="assets/js/permits-data.js?v=20261203a"></script>
+<script src="assets/js/bookings-store.js?v=20261203a"></script>
+<script src="assets/js/commission.js?v=20261203a"></script>
+<script src="assets/js/brand.js?v=20261203a"></script>
+<script src="assets/js/dauerjagd.js?v=20261203a"></script>
+</body>
+</html>

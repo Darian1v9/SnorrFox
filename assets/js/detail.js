@@ -189,21 +189,29 @@
         o.art === 'Drückjagd' && el('span', null, '✓ ' + T('needShooting'))));
   }
 
-  /* ---------- Anfrage per E-Mail-Programm ---------- */
+  /* ---------- Anfrage per E-Mail-Programm + Eintrag für das Monitoring (Buchungsnummer) ---------- */
   var dialog = document.getElementById('enquiry');
   function openEnquiry() { if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', ''); }
   document.getElementById('enq-cancel').addEventListener('click', function () { dialog.close(); });
   document.getElementById('enq-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var f = e.target, r = P.calc(offer, state);
-    var lines = [
+    var items = r.lines.map(function (l) { var tx = lineText(offer, l, r); return tx[0] + ' (' + tx[1] + '): ' + U.eur(l.amount); });
+    var booking = RR.bookings ? RR.bookings.create({
+      kind: 'trip', offerId: offer.id, title: offer.title, land: offer.land, region: offer.region,
+      partner: (RR.PARTNER_CONTACTS || {})[offer.id] || null,
+      hunter: { name: f.name.value, email: f.email.value, phone: f.phone.value },
+      h: state.h, g: state.g, dateLabel: r.termin.label, arrive: r.termin.arrive || '', depart: r.termin.depart || '',
+      items: items, fix: RR.commission ? RR.commission.baseFromCalc(r) : r.fix, varEst: r.variable, msg: f.msg.value
+    }) : null;
+    var lines = (booking ? [T('bookingRef') + ': ' + booking.id, ''] : []).concat([
       offer.title + ' (' + offer.land + ', ' + offer.region + ')',
       r.termin.label + ' · ' + T('huntersN', { n: state.h }) + (state.g ? T('guestsShort', { n: state.g }) : ''),
       ''
-    ].concat(r.lines.map(function (l) { var tx = lineText(offer, l, r); return '- ' + tx[0] + ' (' + tx[1] + '): ' + U.eur(l.amount); }))
+    ]).concat(items.map(function (i) { return '- ' + i; }))
       .concat(['', T('total') + ': ' + U.eur(r.total), '', f.name.value, f.email.value, f.phone.value, '', f.msg.value]);
     location.href = 'mailto:' + RR.CONFIG.contactEmail +
-      '?subject=' + encodeURIComponent(T('mailSubject', { t: offer.title })) +
+      '?subject=' + encodeURIComponent(T('mailSubject', { t: offer.title }) + (booking ? ' [' + booking.id + ']' : '')) +
       '&body=' + encodeURIComponent(lines.join('\n'));
     dialog.close();
   });
@@ -296,7 +304,7 @@
     firstRender = false;
     var active = document.activeElement && document.activeElement.getAttribute('data-fid');
     if (!offer) { U.replace(content, el('p', { class: 'empty' }, T('notFound'))); return; }
-    document.title = 'Revierreise – ' + offer.title;
+    document.title = (RR.CONFIG.brand || 'SnorrFox') + ' – ' + offer.title;
     var r = P.calc(offer, state);
     if (cache.lang !== lang) { if (cache.gallery) cache.gallery._stop(); cache.lang = lang; cache.gallery = gallery(offer); cache.map = mapSection(offer); cache.reviews = RR.reviews ? RR.reviews.section(offer, lang, T) : null; cache.travel = RR.travel ? RR.travel.section(offer, lang, T) : null; }
     U.replace(content,
